@@ -12,3 +12,4 @@ All notable changes to Sirius UI will be documented in this file.
 - FullCalendar Standard scheduling with application-owned persistence, and Chart.js charts with reactive data and local extensions.
 - Compiled assets, light/dark themes, customizable scrollbars, and publishable English component translations.
 - Portable AI agent skill with offline references, Laravel Boost discovery, and project-local Codex/Claude Code installation.
+- Theme and typography CSS token utilities.
