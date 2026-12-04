@@ -1,5 +1,5 @@
 <div class="flex flex-wrap gap-3">
-    <x-sirius::button icon="heroicon-o-check" wire:click="save" wire:loading.attr="disabled" :disabled="$disabled">Save draft</x-sirius::button>
+    <x-sirius::button icon="heroicon-o-check" wire:click="save" wire:loading.class="sir-button--loading" wire:target="save" :disabled="$disabled">Save draft</x-sirius::button>
     <x-sirius::button as="a" variant="link" href="{{ route('blade-components.form') }}">View form guide</x-sirius::button>
     <x-sirius::button variant="outline" icon="heroicon-o-arrow-down-tray" aria-label="Download invoice" disabled />
     <x-sirius::button loading>Exporting invoice</x-sirius::button>

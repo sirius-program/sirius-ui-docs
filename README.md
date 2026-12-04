@@ -127,7 +127,7 @@ These pages have explicit named routes (blade-components.input, blade-components
 
 Global configuration and Translations have separate sections and navigator links where applicable.
 
-**Icon**, **Button**, **Button Group**, **Badge**, and **Message**, each with a dedicated page, Blade demos, and copyable usage. Non-form variants are demonstrated in full; Livewire regression fixtures remain in development pages. Shared semantic styles support light/dark themes. Buttons support icons, loading, disabled links, and link styling. Messages with `dismissible` preserve local state through Livewire updates and expose a reset key and dismissal event.
+**Icon**, **Button**, **Button Group**, **Badge**, and **Message**, each with a dedicated page, Blade demos, and copyable usage. Non-form variants are demonstrated in full; Livewire regression fixtures remain in development pages. Shared semantic styles support light/dark themes. Buttons support icons, disabled links, and link styling. Toggle `sir-button--loading` to switch between the icon and spinner and lock the action in place. Messages with `dismissible` preserve local state through Livewire updates and expose a reset key and dismissal event.
 
 Presentation variants use primary (sky), info (neutral), and secondary (indigo). Button chooses its element with `as`; Message enables dismissal with `dismissible`.
 

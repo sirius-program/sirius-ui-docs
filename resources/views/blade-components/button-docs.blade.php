@@ -25,7 +25,7 @@
                 <p>Import the package CSS and JavaScript, or publish and load <x-sirius::code>sirius-ui-assets</x-sirius::code>.</p>
                 @include('blade-components.examples.assets')
                 <p>An icon-only button needs aria-label or aria-labelledby. Use type=submit inside a form.</p>
-                <p>Bind loading explicitly when needed. For Livewire requests, wire:loading.attr="disabled" disables a real button while the request is pending. Application actions still need authorization.</p>
+                <p>Toggle <x-sirius::code>sir-button--loading</x-sirius::code> on the button to change its state in place. For a Livewire action named <x-sirius::code>save</x-sirius::code>, use <x-sirius::code>wire:loading.class="sir-button--loading" wire:target="save"</x-sirius::code>.</p>
             </section>
         </article>
     </x-docs-page>
