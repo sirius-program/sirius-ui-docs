@@ -23,11 +23,13 @@ final class ColumnInvoiceTable extends Table
     protected function columns(): array
     {
         return [
-            new Column('number', 'Invoice', searchable: true, sortable: true),
-            new Column('customer', 'Customer', field: 'demo_invoices.customer', searchable: true, sortable: true),
+            new Column('number', 'Invoice', searchable: true, sortable: true, width: '8rem', class: 'whitespace-nowrap'),
+            new Column('customer', 'Customer', field: 'demo_invoices.customer', searchable: true, sortable: true, width: '14rem'),
             new Column('status', 'Status', sortable: true, view: 'livewire-components.demos.table-status'),
             new Column('amount', 'Amount (USD)', sortable: true,
-                format: static fn (mixed $value, DemoInvoice $record): string => '$' . number_format((int) $value / 100, 2) . ($record->status === 'paid' ? ' · Paid' : '')),
+                format: static fn (mixed $value, DemoInvoice $record): string => '$' . number_format((int) $value / 100, 2) . ($record->status === 'paid' ? ' · Paid' : ''),
+                class: 'tabular-nums',
+                style: 'color: var(--sir-color-primary);'),
         ];
     }
 }

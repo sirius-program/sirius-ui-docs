@@ -2,6 +2,20 @@
 
 declare(strict_types=1);
 
+it('keeps custom column widths and cell presentation after sorting and on narrow screens', function (): void {
+    $page = visit('/livewire-components/table/columns')->resize(1440, 1000);
+    $presentation = '(() => { const table = document.querySelector("#columns-table table"); const heading = table.querySelector("thead tr"); const row = table.querySelector("tbody tr"); return Math.abs(heading.cells[0].getBoundingClientRect().width - 128) < 1 && Math.abs(heading.cells[1].getBoundingClientRect().width - 224) < 1 && [heading.cells[0], row.cells[0]].every(cell => getComputedStyle(cell).whiteSpace === "nowrap") && [heading.cells[3], row.cells[3]].every(cell => getComputedStyle(cell).fontVariantNumeric === "tabular-nums" && cell.style.color === "var(--sir-color-primary)"); })()';
+
+    $page->assertScript($presentation, true)
+        ->click('#columns-table th button:has-text("Customer")')
+        ->assertSeeIn('#columns-table tbody tr:first-child', 'Bright Books')
+        ->assertScript($presentation, true)->resize(390, 844)
+        ->assertScript($presentation, true)
+        ->assertScript('document.documentElement.scrollWidth <= innerWidth', true)
+        ->assertScript('(() => { const region = document.querySelector("#columns-table .sir-table-scroll"); return region.scrollWidth > region.clientWidth; })()', true)
+        ->assertNoJavaScriptErrors();
+});
+
 it('navigates the Table submenus and keeps their demos interactive after Livewire navigation', function (): void {
     $page = visit('/livewire-components/table')->type('#overview-table-search', 'Northstar')
         ->assertSeeIn('#overview-table .sir-table-footer', '9 shown of 9 invoices');
