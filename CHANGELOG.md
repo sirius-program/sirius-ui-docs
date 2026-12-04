@@ -2,6 +2,17 @@
 
 All notable changes to Sirius UI will be documented in this file.
 
+## [0.1.1]
+
+### Added
+
+- Toast - add demo to show toast from dialog and alert
+- Table - add parameter width, class, and style to column
+
+### Fixed
+
+- Button - toggle the loading state without rerendering the component
+
 ## [0.1.0 - Initial Release]
 
 ### Added
