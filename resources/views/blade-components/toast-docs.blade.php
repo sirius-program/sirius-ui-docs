@@ -8,7 +8,7 @@
             </header>
             <section id="toast-demo" class="space-y-5">
                 <h2 class="text-xl font-medium">Demo</h2>
-                @foreach (['toast-variants', 'toast-positions',  'toast-actions'] as $demo)
+                @foreach (['toast-variants', 'toast-positions', 'toast-actions', 'toast-dialog', 'toast-alert'] as $demo)
                     <div class="rounded-xl border border-slate-300 p-6 dark:border-slate-600" data-demo-mode="blade">@include('blade-components.demos.'.$demo)</div>
                 @endforeach
             </section>

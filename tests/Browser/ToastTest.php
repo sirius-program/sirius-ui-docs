@@ -14,6 +14,22 @@ it('opens every variant without stealing focus and closes through its controls',
     $page->assertScript('document.documentElement.style.overflow', '')->assertNoJavaScriptErrors();
 });
 
+it('shows and dismisses notifications triggered inside the public Dialog and Alert demos without closing the modal', function (string $kind): void {
+    $modal = 'toast-demo-' . $kind;
+    $notification = $kind . '-notification';
+    $trigger = 'toast-' . $kind . '-notify';
+    $page = visit('/blade-components/toast');
+
+    $page->click('[data-sir-dialog-open="' . $modal . '"]')->assertPresent('#' . $modal . ':modal')
+        ->click('#' . $trigger)->assertPresent('#' . $notification . '-panel:popover-open')
+        ->assertSeeIn('#' . $notification . '-panel', 'This notification was triggered from the ' . ucfirst($kind) . '.')
+        ->assertPresent('#' . $modal . ':modal')->assertScript('document.activeElement.id', $trigger);
+    $page->click('#' . $notification . '-panel [data-sir-toast-close]')->assertMissing('#' . $notification . '-panel')
+        ->assertPresent('#' . $modal . ':modal')->assertScript('document.activeElement.id', $trigger)
+        ->click('#' . $modal . '-footer [data-sir-dialog-close]')->assertMissing('#' . $modal)
+        ->assertNoJavaScriptErrors();
+})->with(['dialog', 'alert']);
+
 it('closes timed notices and pauses the remaining duration during hover focus and document hiding', function (): void {
     $page = visit('/development/toast');
     $page->script('window.toastClosed = []; document.addEventListener("toast:close", e => window.toastClosed.push(e.detail)); document.dispatchEvent(new CustomEvent("toast:show", { detail: { id: "timer-toast" } }));');
@@ -33,6 +49,26 @@ it('closes timed notices and pauses the remaining duration during hover focus an
     $page->script('Object.defineProperty(document, "hidden", { configurable: true, value: false }); document.dispatchEvent(new Event("visibilitychange"));');
     $page->assertMissing('#timer-toast-panel')->assertNoJavaScriptErrors();
 });
+
+it('keeps visible Toasts from replaying entry animations when Dialog and Alert open or close', function (string $kind): void {
+    $modal = 'toast-demo-' . $kind;
+    $page = visit('/blade-components/toast', ['reducedMotion' => 'no-preference'])->assertPresent('[data-sir-toast-open="report-toast"]');
+    $page->script('window.toastEntries = 0; document.addEventListener("animationstart", event => { if (event.target.id === "report-toast-panel" && event.animationName === "sir-toast-in") window.toastEntries++; });');
+    $page->click('[data-sir-toast-open="report-toast"]')->assertPresent('#report-toast-panel');
+    $page->script('Promise.all(document.querySelector("#report-toast-panel").getAnimations().map(animation => animation.finished))');
+    $page->assertScript('window.toastEntries', 1);
+
+    $page->click('[data-sir-dialog-open="' . $modal . '"]')->assertPresent('#' . $modal . ':modal');
+    $page->script('Promise.all(document.querySelector("#report-toast-panel").getAnimations().map(animation => animation.finished))');
+    $page->assertScript('window.toastEntries', 1)->assertPresent('#report-toast-panel')
+        ->click('#' . $modal . '-footer [data-sir-dialog-close]')->assertMissing('#' . $modal);
+    $page->script('Promise.all(document.querySelector("#report-toast-panel").getAnimations().map(animation => animation.finished))');
+    $page->assertScript('window.toastEntries', 1)->assertPresent('#report-toast-panel')
+        ->click('#report-toast-panel .sir-toast-dismiss')->assertMissing('#report-toast-panel')
+        ->click('[data-sir-toast-open="report-toast"]')->assertPresent('#report-toast-panel');
+    $page->script('Promise.all(document.querySelector("#report-toast-panel").getAnimations().map(animation => animation.finished))');
+    $page->assertScript('window.toastEntries', 2)->assertNoJavaScriptErrors();
+})->with(['dialog', 'alert']);
 
 it('limits visible notifications and drains a bounded FIFO queue without duplicate requests', function (): void {
     $page = visit('/development/toast');
