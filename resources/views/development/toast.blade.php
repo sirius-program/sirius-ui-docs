@@ -9,6 +9,20 @@
         </div>
         <x-sirius::toast id="timer-toast" title="Draft saved" text="Your draft is available for review." :duration="900"><x-slot:footer><button type="button" id="timer-action">Review later</button></x-slot:footer></x-sirius::toast>
         <x-sirius::toast id="persistent-toast" title="Upload ready" text="Download the completed report." :duration="0" position="bottom-end" />
+        <div class="sir-table">
+            <table aria-label="Invoice actions">
+                <thead><tr><th scope="col">Invoice</th><th scope="col">Actions</th></tr></thead>
+                <tbody><tr>
+                    <td>INV-1042</td>
+                    <td style="text-align: center">
+                        <x-sirius::button data-sir-dialog-open="toast-reminder">Send reminder</x-sirius::button>
+                        <x-sirius::alert id="toast-reminder" title="Invoice reminder" text="Send a reminder for this invoice?">
+                            <x-slot:footer><x-sirius::button data-sir-dialog-close>Cancel</x-sirius::button></x-slot:footer>
+                        </x-sirius::alert>
+                    </td>
+                </tr></tbody>
+            </table>
+        </div>
         @for ($index = 1; $index <= 25; $index++)
             <x-sirius::toast :id="'queued-toast-'.$index" :title="'Job '.$index" text="Your report is ready." :duration="0" :position="$index % 2 === 0 ? 'bottom-start' : 'top-end'" />
         @endfor

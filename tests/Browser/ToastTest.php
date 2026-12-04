@@ -70,6 +70,26 @@ it('keeps visible Toasts from replaying entry animations when Dialog and Alert o
     $page->assertScript('window.toastEntries', 2)->assertNoJavaScriptErrors();
 })->with(['dialog', 'alert']);
 
+it('preserves Toast title and message typography across a table action Alert', function (): void {
+    $page = visit('/development/toast')->click('#persistent-trigger')->assertPresent('#persistent-toast-panel:popover-open');
+    $typography = <<<'JS'
+        ['persistent-toast-title', 'persistent-toast-text'].map(id => {
+            const { fontSize, textAlign } = getComputedStyle(document.getElementById(id));
+            return { fontSize, textAlign };
+        })
+        JS;
+    $before = $page->script($typography);
+
+    $page->click('[data-sir-dialog-open="toast-reminder"]')
+        ->assertPresent('#toast-reminder:modal > #persistent-toast-panel:popover-open');
+    expect($page->script($typography))->toBe($before);
+
+    $page->click('#toast-reminder [data-sir-dialog-close]')
+        ->assertPresent('#persistent-toast > #persistent-toast-panel:popover-open');
+    expect($page->script($typography))->toBe($before);
+    $page->assertNoJavaScriptErrors();
+});
+
 it('limits visible notifications and drains a bounded FIFO queue without duplicate requests', function (): void {
     $page = visit('/development/toast');
     $page->script('window.queueCloses = []; document.addEventListener("toast:close", e => window.queueCloses.push(e.detail)); for (let i = 1; i <= 25; i++) document.dispatchEvent(new CustomEvent("toast:show", { detail: { id: `queued-toast-${i}` } }));');
