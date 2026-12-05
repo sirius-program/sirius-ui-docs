@@ -9,6 +9,7 @@ use App\Support\InvoiceSample;
 use Illuminate\Database\Eloquent\Builder;
 use Sirius\Ui\Livewire\Table;
 use Sirius\Ui\Table\Column;
+use Sirius\Ui\Table\RowNumberColumn;
 
 /** @extends Table<DemoInvoice> */
 final class ColumnInvoiceTable extends Table
@@ -23,6 +24,7 @@ final class ColumnInvoiceTable extends Table
     protected function columns(): array
     {
         return [
+            new RowNumberColumn(width: '4rem', class: 'text-center'),
             new Column('number', 'Invoice', searchable: true, sortable: true, width: '8rem', class: 'whitespace-nowrap'),
             new Column('customer', 'Customer', field: 'demo_invoices.customer', searchable: true, sortable: true, width: '14rem'),
             new Column('status', 'Status', sortable: true, view: 'livewire-components.demos.table-status'),

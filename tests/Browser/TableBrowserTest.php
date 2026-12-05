@@ -4,9 +4,11 @@ declare(strict_types=1);
 
 it('keeps custom column widths and cell presentation after sorting and on narrow screens', function (): void {
     $page = visit('/livewire-components/table/columns')->resize(1440, 1000);
-    $presentation = '(() => { const table = document.querySelector("#columns-table table"); const heading = table.querySelector("thead tr"); const row = table.querySelector("tbody tr"); return Math.abs(heading.cells[0].getBoundingClientRect().width - 128) < 1 && Math.abs(heading.cells[1].getBoundingClientRect().width - 224) < 1 && [heading.cells[0], row.cells[0]].every(cell => getComputedStyle(cell).whiteSpace === "nowrap") && [heading.cells[3], row.cells[3]].every(cell => getComputedStyle(cell).fontVariantNumeric === "tabular-nums" && cell.style.color === "var(--sir-color-primary)"); })()';
+    $presentation = '(() => { const table = document.querySelector("#columns-table table"); const heading = table.querySelector("thead tr"); const row = table.querySelector("tbody tr"); return row.cells[0].textContent.trim() === "1" && [heading.cells[0], row.cells[0]].every(cell => getComputedStyle(cell).textAlign === "center") && Math.abs(heading.cells[1].getBoundingClientRect().width - 128) < 1 && Math.abs(heading.cells[2].getBoundingClientRect().width - 224) < 1 && [heading.cells[1], row.cells[1]].every(cell => getComputedStyle(cell).whiteSpace === "nowrap") && [heading.cells[4], row.cells[4]].every(cell => getComputedStyle(cell).fontVariantNumeric === "tabular-nums" && cell.style.color === "var(--sir-color-primary)"); })()';
 
-    $page->assertScript($presentation, true)
+    $page->script('document.querySelector("#columns-table th:nth-child(3)").classList.add("text-center")');
+    $page->assertScript('getComputedStyle(document.querySelector("#columns-table th:nth-child(3) button")).textAlign', 'center')
+        ->assertScript($presentation, true)
         ->click('#columns-table th button:has-text("Customer")')
         ->assertSeeIn('#columns-table tbody tr:first-child', 'Bright Books')
         ->assertScript($presentation, true)->resize(390, 844)

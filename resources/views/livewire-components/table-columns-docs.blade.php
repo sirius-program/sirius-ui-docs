@@ -1,5 +1,5 @@
 <x-layouts::app title="Table · Columns">
-    <x-docs-page :navigation="['Columns' => ['table-demo' => 'Demo', 'table-usage' => 'Usage', 'table-parameters' => 'Parameters', 'cell-values' => 'Cell values', 'column-styling' => 'Column styling', 'sorting' => 'Sorting']]">
+    <x-docs-page :navigation="['Columns' => ['table-demo' => 'Demo', 'table-usage' => 'Usage', 'table-parameters' => 'Parameters', 'cell-values' => 'Cell values', 'row-number-column' => 'RowNumberColumn', 'column-styling' => 'Column styling', 'sorting' => 'Sorting']]">
         <article class="mx-auto flex min-w-0 max-w-4xl flex-col gap-8">
             <header class="space-y-2">
                 <p class="text-sm text-slate-500 dark:text-slate-400">TABLE</p>
@@ -24,6 +24,12 @@
                 <p>Table reads the displayed value from the column's <x-sirius::code>key</x-sirius::code>. Use <x-sirius::code>field</x-sirius::code> when its search/sort path differs. Only columns marked <x-sirius::code>searchable</x-sirius::code> participate in global search.</p>
                 <p>Use a formatter for text such as prices or dates. Its second argument is the original record, so the demo appends Paid to settled amounts. Formatting does not change search or sorting.</p>
                 <p>Use a cell view for markup such as the status badge. It receives <x-sirius::code>$record</x-sirius::code> and <x-sirius::code>$column</x-sirius::code>. A view takes precedence over a formatter; ordinary cell values and formatter strings are escaped.</p>
+            </section>
+            <section id="row-number-column" class="space-y-3">
+                <h2 class="text-xl font-medium">RowNumberColumn</h2>
+                <p>Import <x-sirius::code>Sirius\Ui\Table\RowNumberColumn</x-sirius::code> and place <x-sirius::code>new RowNumberColumn()</x-sirius::code> where you want row numbers in <x-sirius::code>columns()</x-sirius::code>. It works with both Eloquent and Collection sources.</p>
+                <p>Each number is the row's position in the current results. With 10 rows per page, page two starts at 11. Searching, filtering, or sorting another column updates the numbers to follow the displayed order.</p>
+                <p>The default heading is <x-sirius::code>#</x-sirius::code>. For a custom heading and width, use <x-sirius::code>new RowNumberColumn(label: 'No.', width: '4rem')</x-sirius::code>. The <x-sirius::code>class</x-sirius::code> and <x-sirius::code>style</x-sirius::code> options apply to the header and each numbered cell.</p>
             </section>
             <section id="column-styling" class="space-y-3">
                 <h2 class="text-xl font-medium">Column styling</h2>
