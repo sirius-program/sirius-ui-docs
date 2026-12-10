@@ -52,6 +52,22 @@ it('preserves password selection and independent visibility through server updat
         ->click($toggle)->assertAttribute($input, 'type', 'text')->assertNoJavaScriptErrors();
 });
 
+it('matches dark mode marks on mixed and checked standalone checkboxes', function (): void {
+    $page = visit('/blade-components/choices');
+    $page->script('document.documentElement.classList.add("dark"); document.documentElement.style.colorScheme = "light"');
+    $page->click('[data-basic-agree]')->assertChecked('[data-basic-agree]')
+        ->assertScript(<<<'JS'
+            (() => {
+                const inputs = ['[data-basic-agree]', '[data-basic-mixed]'].map(selector => document.querySelector(selector));
+                const [check, dash] = inputs.map(input => getComputedStyle(input, '::before'));
+                return inputs[1].indeterminate && check.clipPath !== 'none' && dash.clipPath === 'none'
+                    && check.backgroundColor === dash.backgroundColor
+                    && inputs.every(input => getComputedStyle(input).color === dash.backgroundColor
+                        && getComputedStyle(input).backgroundColor !== dash.backgroundColor);
+            })()
+            JS, true)->assertNoJavaScriptErrors();
+});
+
 it('binds checkbox booleans and arrays including zero and protects readonly state', function (): void {
     $page = visit('/blade-components/choices')->assertPresent('[data-basic-agree]');
     expect($page->script('document.querySelector("[data-basic-mixed]").indeterminate'))->toBeTrue();

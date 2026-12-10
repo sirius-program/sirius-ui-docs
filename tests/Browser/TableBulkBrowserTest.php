@@ -2,6 +2,28 @@
 
 declare(strict_types=1);
 
+it('uses matching colors for checked and mixed table selections across host color schemes', function (): void {
+    $page = visit('/livewire-components/table/bulk-actions');
+    $page->script('document.documentElement.classList.add("dark")');
+    $page->click('#bulk-invoices-select-row-0')->assertSeeIn('#bulk-invoices [data-table-selected-count]', '1 selected');
+    foreach (['light', 'dark'] as $scheme) {
+        $page->script('document.documentElement.style.colorScheme = "' . $scheme . '"');
+        $page->assertScript(<<<'JS'
+            (() => {
+                const header = document.querySelector('#bulk-invoices-select-page');
+                const row = document.querySelector('#bulk-invoices-select-row-0');
+                const mark = input => getComputedStyle(input, '::before');
+                return header.indeterminate && row.checked
+                    && getComputedStyle(header).backgroundColor === getComputedStyle(row).backgroundColor
+                    && mark(header).backgroundColor === mark(row).backgroundColor
+                    && mark(header).backgroundColor !== getComputedStyle(header).backgroundColor
+                    && mark(header).clipPath === 'none' && mark(row).clipPath !== 'none';
+            })()
+            JS, true);
+    }
+    $page->assertNoJavaScriptErrors();
+});
+
 it('updates checked rows without an overlay while preserving external loading', function (string $selector, string $count): void {
     $page = visit('/livewire-components/table/bulk-actions');
     $holdRequest = 'window.originalSelectionFetch = window.fetch; window.selectionRequestHeld = false; window.fetch = (...args) => String(args[0]).includes("livewire") ? new Promise(resolve => { window.selectionRequestHeld = true; window.releaseSelectionRequest = () => { window.fetch = window.originalSelectionFetch; resolve(window.originalSelectionFetch(...args)); }; }) : window.originalSelectionFetch(...args);';
