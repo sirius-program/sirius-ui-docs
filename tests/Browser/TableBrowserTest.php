@@ -112,6 +112,27 @@ it('searches remote Select filters and clears their resolved values without clos
         ->assertMissing($select . ' .item')->assertNoJavaScriptErrors();
 });
 
+it('opens Select options beyond a short filter menu without adding a scrollbar', function (): void {
+    $page = visit('/development/table')->resize(1440, 900)->click('#invoice-table-filters-trigger');
+
+    $page->script(<<<'JS'
+        const menu = document.querySelector('#invoice-table-filters-menu');
+        const field = document.querySelector('#invoice-table-filter-status-search');
+        for (const filter of menu.querySelector('.sir-table-filter-fields').children) {
+            if (!filter.contains(field)) filter.hidden = true;
+        }
+        window.filterDimensions = () => [menu.scrollHeight, menu.clientHeight, menu.clientWidth, menu.scrollTop].join(',');
+        window.closedDimensions = window.filterDimensions();
+        JS);
+
+    $page->click('#invoice-table-filter-status-search')
+        ->assertVisible('#invoice-table-filters-menu .option[data-value="paid"]')
+        ->assertScript('window.filterDimensions() === window.closedDimensions', true)
+        ->click('#invoice-table-filters-menu .option[data-value="paid"]')
+        ->assertSeeIn('#invoice-table .sir-table-footer', '10 shown of 11 invoices')
+        ->assertVisible('#invoice-table-filters-menu')->assertNoJavaScriptErrors();
+});
+
 it('keeps filter panel and Select widths stable through selection clearing and reset', function (int $width): void {
     $page = visit('/development/table')->resize($width, 900)->click('#invoice-table-filters-trigger');
     $page->script('window.filterWidths = () => ["#invoice-table-filters-menu", "[data-sir-select]:has(#invoice-table-filter-status) .sir-select-shell", "[data-sir-select]:has(#invoice-table-filter-client) .sir-select-shell"].map(selector => document.querySelector(selector).getBoundingClientRect().width); window.initialFilterWidths = window.filterWidths();');
