@@ -109,8 +109,11 @@ it('updates header and row checkboxes after deselection and explicit application
 
 it('recovers review loading after failure and removes selection only after application success', function (): void {
     $page = visit('/livewire-components/table/bulk-actions')->click('#bulk-invoices-select-row-0')
-        ->click('#bulk-invoices-select-row-1')->click('#bulk-invoices-bulk-trigger')
+        ->assertSeeIn('#bulk-invoices [data-table-selected-count]', '1 selected')
+        ->click('#bulk-invoices-select-row-1')->assertSeeIn('#bulk-invoices [data-table-selected-count]', '2 selected')
+        ->click('#bulk-invoices-bulk-trigger')
         ->click('#bulk-invoices-bulk-menu button:has-text("Review selected")')
+        ->assertSeeIn('#bulk-invoices-review', 'INV-1042, INV-1043')
         ->click('#bulk-invoices-review button:has-text("Start review")')->assertSeeIn('#bulk-invoices-review', 'The note field is required.')
         ->type('#bulk-invoices-note', 'Ready for billing')->click('#bulk-invoices-review button:has-text("Start review")')
         ->assertAttribute('#bulk-invoices', 'aria-busy', 'true')->assertVisible('#bulk-invoices [data-table-loading]')
@@ -150,7 +153,9 @@ it('passes selected IDs through Alert and navigation and clears them only on exp
         ->click('#bulk-invoices-confirm button:has-text("Prepare reminders")')
         ->assertSeeIn('#bulk-invoices-feedback', 'Prepared reminders for 1 invoices. Nothing was sent.')
         ->assertSeeIn('#bulk-invoices [data-table-selected-count]', '0 selected')
-        ->click('#bulk-invoices-select-row-0')->click('#bulk-invoices-select-row-1')->click('#bulk-invoices-bulk-trigger')
+        ->click('#bulk-invoices-select-row-0')->assertSeeIn('#bulk-invoices [data-table-selected-count]', '1 selected')
+        ->click('#bulk-invoices-select-row-1')->assertSeeIn('#bulk-invoices [data-table-selected-count]', '2 selected')
+        ->click('#bulk-invoices-bulk-trigger')
         ->click('#bulk-invoices-bulk-menu a:has-text("Open selected invoices")')
         ->assertPathIs('/livewire-components/table/bulk-actions')->assertSeeIn('#linked-selection', 'INV-1042, INV-1043')
         ->assertSeeIn('#bulk-invoices [data-table-selected-count]', '0 selected')->assertNoJavaScriptErrors();

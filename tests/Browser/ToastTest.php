@@ -120,12 +120,14 @@ it('synchronizes Livewire events bound state footer actions and removal without 
         ->click('#toast-refresh')->assertSeeIn('#event-toast-panel', 'Delivery revision 2')
         ->click('#bound-notify')->assertSeeIn('#toast-server-state', 'Open')->assertPresent('#bound-toast-panel')
         ->assertMissing('#bound-toast-panel')->assertSeeIn('#toast-server-state', 'Closed')
-        ->click('#toast-refresh')->assertMissing('#bound-toast-panel')->assertPresent('#event-toast-panel')
+        ->click('#toast-refresh')->assertSeeIn('#toast-revision', 'Revision: 3')
+        ->assertMissing('#bound-toast-panel')->assertPresent('#event-toast-panel')
         ->click('#toast-toggle')->assertMissing('#event-toast-panel')->click('#toast-toggle')
         ->click('#event-notify')->assertPresent('#event-toast-panel')->click('#event-hide')->assertMissing('#event-toast-panel')
         ->assertNoJavaScriptErrors();
     $page->script('for (let i = 1; i <= 3; i++) document.dispatchEvent(new CustomEvent("toast:show", { detail: { id: `queued-toast-${i}` } }));');
-    $page->click('#event-notify')->assertMissing('#event-toast-panel')->click('#toast-refresh')->assertSeeIn('#toast-revision', 'Revision: 6');
+    $page->click('#event-notify')->assertSeeIn('#toast-revision', 'Revision: 5')
+        ->assertMissing('#event-toast-panel')->click('#toast-refresh')->assertSeeIn('#toast-revision', 'Revision: 6');
     $page->script('document.dispatchEvent(new CustomEvent("toast:hide", { detail: { id: "queued-toast-1" } }));');
     $page->assertPresent('#event-toast-panel')->assertSeeIn('#event-toast-panel', 'Delivery revision 6')->assertNoJavaScriptErrors();
 });
