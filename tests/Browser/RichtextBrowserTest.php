@@ -86,7 +86,7 @@ it('rejects disallowed images retries failures and cancels pending requests on r
     withUploadBrowser(function (string $url): void {
         $page = visit(str_replace('/file-upload', '/richtext', $url));
         $root = '[data-sir-richtext]:has(#blade-announcement)';
-        $page->attach($root . ' input[type="file"]', dirname(__DIR__) . '/Fixtures/proof.txt')->assertSeeIn($root . ' .sir-richtext-upload-status', 'Choose an allowed image');
+        $page->attach($root . ' input[type="file"]', __DIR__ . '/../Fixtures/proof.txt')->assertSeeIn($root . ' .sir-richtext-upload-status', 'Choose an allowed image');
         $page->script('(() => { if (window.richtextUploadIntercept) return true; window.richtextUploadIntercept = true; window.richtextUploadMode="fail"; const original=XMLHttpRequest.prototype.send; const open=XMLHttpRequest.prototype.open; XMLHttpRequest.prototype.open=function(method,url,...rest){this.richtextUpload=String(url).includes("richtext-images");return open.call(this,method,url,...rest)}; XMLHttpRequest.prototype.send=function(body){if(this.richtextUpload && window.richtextUploadMode==="fail"){setTimeout(()=>this.dispatchEvent(new Event("error")));return;} if(this.richtextUpload && window.richtextUploadMode==="hold") return;return original.call(this,body)}; return true; })()');
         $page->attach($root . ' input[type="file"]', public_path('sample/sample.jpg'))->assertSeeIn($root . ' .sir-richtext-upload-status', 'Image upload failed');
         $page->script('window.richtextUploadMode="normal"');

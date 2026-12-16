@@ -5,12 +5,12 @@ declare(strict_types=1);
 it('submits actual files through an ordinary Blade multipart form and removes selected files', function (): void {
     withUploadBrowser(function (string $url): void {
         $page = visit($url);
-        $page->attach('#blade-upload-brief-browse', dirname(__DIR__) . '/Fixtures/proof.txt')
+        $page->attach('#blade-upload-brief-browse', __DIR__ . '/../Fixtures/proof.txt')
             ->assertSeeIn('[data-blade-upload] .filepond--file-info-main', 'proof.txt');
         expect($page->script('new FormData(document.querySelector("[data-blade-upload]")).get("brief").name'))->toBe('proof.txt');
         $page->page()->locator('[data-blade-upload] button[value="validate"]')->click(['timeout' => 10000]);
         $page->assertSee('Project documents validated. Nothing was stored.');
-        $page->attach('#blade-upload-brief-browse', dirname(__DIR__) . '/Fixtures/proof.txt')
+        $page->attach('#blade-upload-brief-browse', __DIR__ . '/../Fixtures/proof.txt')
             ->assertSeeIn('[data-blade-upload] .filepond--file-info-main', 'proof.txt')
             ->click('[data-sir-file-upload]:has(#blade-upload-brief) .filepond--action-remove-item');
         $page->assertMissing('[data-sir-file-upload]:has(#blade-upload-brief) .filepond--item');
@@ -23,7 +23,7 @@ it('uploads once survives livewire validation and respects readonly and reset', 
     withUploadBrowser(function (string $url): void {
         $page = visit($url);
         $page->script('window.uploadStarts = 0; document.addEventListener("file-upload:start", () => window.uploadStarts++);');
-        $page->attach('[data-upload-example] [data-sir-file-upload]:has([name=brief]) .filepond--browser', dirname(__DIR__) . '/Fixtures/proof.txt')
+        $page->attach('[data-upload-example] [data-sir-file-upload]:has([name=brief]) .filepond--browser', __DIR__ . '/../Fixtures/proof.txt')
             ->assertSeeIn('[data-upload-example] .filepond--file-status-main', 'Upload complete');
         expect($page->script('window.uploadStarts'))->toBe(1);
         $page->assertScript('getComputedStyle(document.querySelector("[data-upload-example] [data-upload-source]")).display', 'none');
@@ -55,13 +55,13 @@ it('retries a failed temporary upload and cancels an in-flight upload', function
     withUploadBrowser(function (string $url): void {
         $page = visit($url)->assertPresent('[data-upload-example] .filepond--browser');
         $page->script('(() => { if (window.uploadInterceptInstalled) return true; window.uploadInterceptInstalled = true; window.uploadMode = "fail"; const open = XMLHttpRequest.prototype.open; const send = XMLHttpRequest.prototype.send; XMLHttpRequest.prototype.open = function(method, url, ...args) { this.isUpload = String(url).includes("upload-file"); return open.call(this, method, url, ...args); }; XMLHttpRequest.prototype.send = function(body) { if(this.isUpload && window.uploadMode === "fail") { window.uploadMode = "normal"; setTimeout(() => this.dispatchEvent(new Event("error"))); return; } if(this.isUpload && window.uploadMode === "hold") return; return send.call(this, body); }; return true; })()');
-        $page->attach('[data-upload-example] [data-sir-file-upload]:has([name=brief]) .filepond--browser', dirname(__DIR__) . '/Fixtures/proof.txt')
+        $page->attach('[data-upload-example] [data-sir-file-upload]:has([name=brief]) .filepond--browser', __DIR__ . '/../Fixtures/proof.txt')
             ->assertSeeIn('[data-upload-example] .filepond--file-status-main', 'Upload failed');
         $page->page()->locator('[data-upload-example] .filepond--action-retry-item-processing')->click(['timeout' => 10000]);
         $page->assertSeeIn('[data-upload-example] .filepond--file-status-main', 'Upload complete');
         $page->click('[data-upload-example] button:has-text("Reset Sample")')->assertMissing('[data-upload-example] .filepond--item');
         $page->script('window.uploadMode = "hold";');
-        $page->attach('[data-upload-example] [data-sir-file-upload]:has([name=brief]) .filepond--browser', dirname(__DIR__) . '/Fixtures/proof.txt')
+        $page->attach('[data-upload-example] [data-sir-file-upload]:has([name=brief]) .filepond--browser', __DIR__ . '/../Fixtures/proof.txt')
             ->assertSeeIn('[data-upload-example] .filepond--file-status-main', 'Uploading')
             ->click('[data-upload-example] .filepond--action-abort-item-processing')
             ->assertSeeIn('[data-upload-example] .filepond--file-status-main', 'Upload cancelled');
@@ -81,7 +81,7 @@ it('uploads multiple files removes only a temporary selection and resets native 
         $page->page()->locator($attachments . ' .filepond--item:first-child .filepond--action-revert-item-processing')->click(['timeout' => 20000]);
         $page->assertMissing($attachments . ' .filepond--item:nth-child(2)');
         $page->assertScript($wire . '.$get("attachments").length', 1);
-        $page->attach('#blade-upload-brief-browse', dirname(__DIR__) . '/Fixtures/proof.txt');
+        $page->attach('#blade-upload-brief-browse', __DIR__ . '/../Fixtures/proof.txt');
         $page->script('document.querySelector("[data-blade-upload]").reset();');
         $page->assertMissing('[data-blade-upload] .filepond--item')->assertNoJavaScriptErrors();
     });

@@ -54,9 +54,9 @@ it('routes native spoofed update and delete requests to CRUD actions', function 
 it('posts a real multipart file through the form component', function (): void {
     withUploadBrowser(function (string $url): void {
         $page = visit(str_replace('/file-upload', '/form', $url));
-        $page->fill('#form-upload [name="upload[title]"]', 'Project brief')->attach('#form-attachment-browse', dirname(__DIR__) . '/Fixtures/proof.txt')->assertSeeIn('#form-upload .filepond--file-info-main', 'proof.txt');
+        $page->fill('#form-upload [name="upload[title]"]', 'Project brief')->attach('#form-attachment-browse', __DIR__ . '/../Fixtures/proof.txt')->assertSeeIn('#form-upload .filepond--file-info-main', 'proof.txt');
         expect($page->script('new FormData(document.querySelector("#form-upload")).get("attachment").name'))->toBe('proof.txt');
-        expect($page->script('new FormData(document.querySelector("#form-upload")).get("attachment").size'))->toBe(filesize(dirname(__DIR__) . '/Fixtures/proof.txt'));
+        expect($page->script('new FormData(document.querySelector("#form-upload")).get("attachment").size'))->toBe(filesize(__DIR__ . '/../Fixtures/proof.txt'));
         $page->page()->locator('#form-upload button[value="validate"]')->click(['timeout' => 10000]);
         $page->assertSeeIn('[data-form-result]', 'POST: proof.txt')->assertSeeIn('[data-form-result]', 'bytes) validated.')->assertNoJavaScriptErrors();
     });
