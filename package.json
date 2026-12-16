@@ -12,8 +12,8 @@
         "laravel-vite-plugin": "^3.1",
         "playwright": "^1.63.0",
         "tailwindcss": "^4.0.7",
-        "vite": "npm:@voidzero-dev/vite-plus-core@0.3.3",
-        "vite-plus": "0.3.3"
+        "vite": "npm:@voidzero-dev/vite-plus-core@8.4.4000",
+        "vite-plus": "1.11.0"
     },
     "optionalDependencies": {
         "@laravel/multiplex": "^0.4.1",
