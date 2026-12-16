@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "328cd6d465e20961e4f8aca79158ce84",
+    "content-hash": "158a1ba44edc94560cf988a61448ec80",
     "packages": [
         {
             "name": "blade-ui-kit/blade-heroicons",
@@ -3801,16 +3801,16 @@
         },
         {
             "name": "sirius/ui",
-            "version": "v0.1.0",
+            "version": "v0.1.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/sirius-program/sirius-ui.git",
-                "reference": "8399b2b4b6f86f179af0aa41f5f2dba86556b451"
+                "reference": "953f5df5539e5d4687d2601904d5aa9503b14042"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/sirius-program/sirius-ui/zipball/8399b2b4b6f86f179af0aa41f5f2dba86556b451",
-                "reference": "8399b2b4b6f86f179af0aa41f5f2dba86556b451",
+                "url": "https://api.github.com/repos/sirius-program/sirius-ui/zipball/953f5df5539e5d4687d2601904d5aa9503b14042",
+                "reference": "953f5df5539e5d4687d2601904d5aa9503b14042",
                 "shasum": ""
             },
             "require": {
@@ -3871,7 +3871,7 @@
                 "issues": "https://github.com/sirius-program/sirius-ui/issues",
                 "source": "https://github.com/sirius-program/sirius-ui"
             },
-            "time": "2026-10-10T13:00:11+00:00"
+            "time": "2026-12-05T08:38:14+00:00"
         },
         {
             "name": "symfony/clock",
