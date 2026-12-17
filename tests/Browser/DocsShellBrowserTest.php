@@ -19,6 +19,60 @@ it('keeps the appearance dropdown aligned with its trigger without horizontal ov
         ->keys('#header-appearance-light', 'Escape')->assertMissing('#docs-appearance-menu-menu')->assertNoJavaScriptErrors();
 })->with([390, 1440]);
 
+it('keeps dark mode during a page swap even if the navigation completion handler is skipped', function (): void {
+    $page = visit('/blade-components/input')->inLightMode()->resize(1440, 1000);
+    $page->click('#docs-appearance-menu-trigger')->click('#header-appearance-dark')
+        ->click('#docs-appearance-menu-trigger');
+    $page->script(<<<'JS'
+        document.addEventListener('livewire:navigating', event => {
+            event.detail.onSwap(() => {
+                window.darkAtSwap = document.documentElement.classList.contains('dark');
+            });
+        }, { once: true });
+        document.addEventListener('livewire:navigated', event => event.stopImmediatePropagation(), {
+            capture: true, once: true,
+        });
+    JS);
+
+    $page->click('[data-docs-sidebar] a[href$="/blade-components/textarea"]')
+        ->assertPathIs('/blade-components/textarea')
+        ->assertPresent('#docs-main textarea')
+        ->assertScript('window.darkAtSwap', true)
+        ->assertScript('document.documentElement.classList.contains("dark")', true)
+        ->assertScript('document.documentElement.style.colorScheme', 'dark')
+        ->click('#docs-appearance-menu-trigger')->assertChecked('#header-appearance-dark')
+        ->assertNoJavaScriptErrors();
+});
+
+it('shows the final button colors on the first frame after navigation', function (): void {
+    $page = visit('/blade-components/badge')->inLightMode()->resize(1440, 1000);
+    $page->click('#docs-appearance-menu-trigger')->click('#header-appearance-dark')
+        ->click('#docs-appearance-menu-trigger');
+    $page->script(<<<'JS'
+        document.addEventListener('livewire:navigating', event => {
+            event.detail.onSwap(() => {
+                const buttons = [...document.querySelectorAll('#docs-main .sir-button')];
+                // A layout read during the swap can resolve colors before the theme is restored.
+                document.body.getBoundingClientRect();
+                requestAnimationFrame(() => {
+                    window.firstButtonColors = buttons.map(button => getComputedStyle(button).backgroundColor);
+                });
+            });
+        }, { once: true });
+    JS);
+
+    $page->click('[data-docs-sidebar] a[href$="/blade-components/button"]')
+        ->assertPathIs('/blade-components/button')
+        ->assertScript('window.firstButtonColors?.length > 0', true)
+        ->assertScript(<<<'JS'
+            [...document.querySelectorAll('#docs-main .sir-button')].every((button, index) =>
+                getComputedStyle(button).transitionProperty.includes('background-color')
+                && !button.getAnimations().some(animation => animation.transitionProperty === 'background-color')
+                && getComputedStyle(button).backgroundColor === window.firstButtonColors[index])
+        JS, true)
+        ->assertNoJavaScriptErrors();
+});
+
 it('persists light dark and system appearance across navigation and reload', function (): void {
     $page = visit('/blade-components/input')->inLightMode()->resize(1440, 1000);
     $page->click('#docs-appearance-menu-trigger')->click('#header-appearance-dark')

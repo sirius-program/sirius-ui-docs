@@ -36,7 +36,7 @@ Font families use `--docs-font-family` (Instrument Sans with system fallbacks) a
 
 Font sizes use `--docs-font-size-xs` through `--docs-font-size-4xl`; the first five default to the corresponding Sirius tokens, with fallbacks for older package releases. Tailwind `text-xs` through `text-4xl` and the docs' custom CSS read these tokens, including overrides on individual containers. `--docs-hero-font-size-{min,fluid,max}` and `--docs-section-font-size-{min,fluid,max}` control the landing page's responsive headings. For example, set `--docs-font-size-sm: 0.9375rem` on `:root` to enlarge small documentation text.
 
-The shell uses the package's default `sir-menu` styling for Menu categories and submenu items, with compact triggers and indented content. It composes them for desktop navigation, Slideover for mobile navigation, Breadcrumb for page context, and Dropdown/Radio for appearance controls. Light, Dark, and System persist under `sirius-docs.appearance`; the previous `flux.appearance` storage key is read only to preserve an existing preference. Theme initialization runs before styles load and synchronizes controls after Livewire navigation. Page surfaces, borders, focus rings, and navigation accents follow Sirius tokens; documentation tables and code blocks use the matching slate palette.
+The shell uses the package's default `sir-menu` styling for Menu categories and submenu items, with compact triggers and indented content. It composes them for desktop navigation, Slideover for mobile navigation, Breadcrumb for page context, and Dropdown/Radio for appearance controls. Light, Dark, and System persist under `sirius-docs.appearance`; the previous `flux.appearance` storage key is read only to preserve an existing preference. The shell applies the theme before styles load. Sirius UI preserves the active dark class during Livewire navigation, and the shell synchronizes the color scheme and appearance controls. Page surfaces, borders, focus rings, and navigation accents follow Sirius tokens; documentation tables and code blocks use the matching slate palette.
 
 The sticky header uses an opaque Sirius surface so fixed dropdown panels remain aligned with their triggers and do not create horizontal page overflow.
 
@@ -135,7 +135,7 @@ Presentation variants use primary (sky), info (neutral), and secondary (indigo).
 
 **Dialog**, with Card-style content slots, sizing, initial focus, configurable dismissal, simple fades, and Alpine/Livewire state updates. Its Blade and Livewire project forms demonstrate every shipped form control, including file and richtext image uploads. One dialog is active at a time. Scroll locking preserves page and fixed-element positions and restores prior styles on close, removal, or navigation.
 
-**Alert** for focused prompts with an optional icon and title, text, eight standard variants, fade–bounce animations, and your own footer actions. **Slideover** opens from all four viewport edges; its right-side Blade and Livewire project forms demonstrate every shipped form control. Both reuse Dialog focus, dismissal, events, and scroll locking, with one active overlay across all three components. Usage provides copyable Blade examples; lifecycle fixtures remain in development routes. No dependency was added.
+**Alert** for focused prompts with an optional icon and title, text, eight standard variants, fade-bounce animations, and your own footer actions. **Slideover** opens from all four viewport edges; its right-side Blade and Livewire project forms demonstrate every shipped form control. Both reuse Dialog focus, dismissal, events, and scroll locking, with one active overlay across all three components. Usage provides copyable Blade examples; lifecycle fixtures remain in development routes. No dependency was added.
 
 **Breadcrumb**, **Menu**, and **Dropdown** are in the Layout group. Menu categories and items own their list markup; submenu items support initial or bound open state and opening transitions; closing hides content immediately. Menu and Dropdown share items with icons, links/actions, trailing shortcuts or badges, active/disabled states, and nested submenus. Dropdown supports keyboard/touch navigation, viewport positioning, reduced-motion fades, and Livewire lifecycle updates. Public demos use Blade; the development fixture covers Livewire integration. No dependency was added.
 
@@ -151,7 +151,7 @@ Popover uses `class` for its content panel and `wrapper-class` for its outer wra
 
 Table headings cycle ascending, descending, and unsorted. Shift-click combines columns with visible sort priorities; a plain click selects one column. Pagination includes translated Back/Next controls disabled at the boundaries. The Translations example lists all Table UI keys.
 
-Table footers stack and center the record summary, per-page selector, and pagination when their container is 640px wide or narrower, including narrow desktop columns. Wider containers retain the left–center–right layout.
+Table footers stack and center the record summary, per-page selector, and pagination when their container is 640px wide or narrower, including narrow desktop columns. Wider containers retain the left-center-right layout.
 
 Table's Overview submenu appears first; the other submenus follow the current navigation order.
 
